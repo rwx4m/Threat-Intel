@@ -1,0 +1,107 @@
+title: HNKDKJ - Layanan MixedSvc dipasang
+id: 6b0f5e2a-1d57-4a83-9a5e-7f2a1c9e0b11
+status: experimental
+description: Layanan persistensi yang dibuat malware
+references:
+  - https://sudo-rwx4m.my.id/phishing-pajak
+author: rwx4m
+date: 2026-12-25
+tags:
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  event:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  name:
+    ServiceName:
+      - 'MixedSvc'
+      - 'Windows Mixed Reality Service'
+  path:
+    ImagePath|contains: '\Windows Media Player\Mixed Reality.exe'
+  condition: event and (name or path)
+falsepositives:
+  - Belum diketahui
+level: high
+---
+title: HNKDKJ - nvdaHelperRemote.dll dimuat di luar folder NVDA
+id: 9c3d1f70-4b2e-4c8a-b1d6-2e8f5a7c4d22
+status: experimental
+description: DLL side-loading lewat program NVDA yang dipindahkan
+references:
+  - https://sudo-rwx4m.my.id/phishing-pajak
+author: rwx4m
+date: 2026-12-25
+tags:
+  - attack.defense-evasion
+  - attack.t1574.002
+logsource:
+  product: windows
+  category: image_load
+detection:
+  selection:
+    ImageLoaded|endswith: '\nvdaHelperRemote.dll'
+  filter_nvda:
+    ImageLoaded|contains:
+      - ':\Program Files (x86)\NVDA\'
+      - ':\Program Files\NVDA\'
+  condition: selection and not filter_nvda
+falsepositives:
+  - NVDA versi portabel di folder lain
+level: high
+---
+title: HNKDKJ - Berkas yang dijatuhkan malware
+id: 2a7e9b14-8c60-4f39-a5b2-0d4c6e1f8a33
+status: experimental
+references:
+  - https://sudo-rwx4m.my.id/phishing-pajak
+author: rwx4m
+date: 2026-12-25
+tags:
+  - attack.defense-evasion
+  - attack.t1036.005
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+      - ':\Windows\background.jpg'
+      - ':\kkooPPP'
+      - ':\kkqqexit'
+      - '\Windows Media Player\Mixed Reality.exe'
+      - '\Windows Media Player\nvdaHelperRemote.dll'
+  condition: selection
+falsepositives:
+  - Alat kustomisasi yang menulis background.jpg
+level: high
+---
+title: HNKDKJ - DNS ke infrastruktur penyerang
+id: 5d81c4a6-3f9b-4e17-8b0c-9a2d7f6e1c44
+status: experimental
+references:
+  - https://sudo-rwx4m.my.id/phishing-pajak
+author: rwx4m
+date: 2026-12-25
+tags:
+  - attack.command-and-control
+  - attack.t1071
+logsource:
+  product: windows
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+      - 'kkxqbh.top'
+      - 'edenco.cc'
+      - 'julongddc.com'
+      - 'hnkdkj.com'
+      - 'fszhongbao.com'
+      - 'xuewei.info'
+  condition: selection
+falsepositives:
+  - Peneliti yang memeriksa domain
+level: critical

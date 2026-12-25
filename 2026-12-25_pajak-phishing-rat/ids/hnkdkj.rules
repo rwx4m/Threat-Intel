@@ -1,0 +1,13 @@
+# Suricata - kampanye phishing pajak (DJP), rwx4m, 2026-12-25
+# Referensi: https://sudo-rwx4m.my.id/phishing-pajak
+
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS kkxqbh.top"; dns.query; dotprefix; content:".kkxqbh.top"; nocase; endswith; classtype:trojan-activity; sid:9100001; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS edenco.cc"; dns.query; dotprefix; content:".edenco.cc"; nocase; endswith; classtype:trojan-activity; sid:9100002; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS julongddc.com"; dns.query; dotprefix; content:".julongddc.com"; nocase; endswith; classtype:trojan-activity; sid:9100003; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS hnkdkj.com"; dns.query; dotprefix; content:".hnkdkj.com"; nocase; endswith; classtype:trojan-activity; sid:9100004; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS fszhongbao.com"; dns.query; dotprefix; content:".fszhongbao.com"; nocase; endswith; classtype:trojan-activity; sid:9100005; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"rwx4m PAJAK DNS xuewei.info"; dns.query; dotprefix; content:".xuewei.info"; nocase; endswith; classtype:trojan-activity; sid:9100006; rev:1;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"rwx4m PAJAK TLS SNI hnkdkj.com"; flow:established,to_server; tls.sni; dotprefix; content:".hnkdkj.com"; nocase; endswith; classtype:trojan-activity; sid:9100007; rev:1;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"rwx4m PAJAK TLS SNI fszhongbao.com"; flow:established,to_server; tls.sni; dotprefix; content:".fszhongbao.com"; nocase; endswith; classtype:trojan-activity; sid:9100008; rev:1;)
+alert tls $HOME_NET any -> $EXTERNAL_NET any (msg:"rwx4m PAJAK TLS SNI julongddc.com"; flow:established,to_server; tls.sni; dotprefix; content:".julongddc.com"; nocase; endswith; classtype:trojan-activity; sid:9100009; rev:1;)
+alert ip $HOME_NET any -> 103.218.3.61 any (msg:"rwx4m PAJAK IP situs tiruan"; classtype:trojan-activity; sid:9100010; rev:1;)
