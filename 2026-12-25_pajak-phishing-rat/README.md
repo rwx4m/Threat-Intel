@@ -1,26 +1,28 @@
-# threat-intel - Phishing Pajak (DJP) dengan akses jarak jauh
+**English** | [Bahasa Indonesia](README.id.md)
 
-Aturan deteksi dan IOC untuk email "Kantor Pajak" (19 Desember 2026) yang mengantar dua pengendali jarak jauh ke Windows.
+# threat-intel - Indonesian tax phishing (DJP) delivering remote access
 
-Laporan lengkap: https://sudo-rwx4m.my.id/phishing-pajak
+Detection rules and IOCs for a "Tax Office" email (19 December 2026) that installs two remote access tools on Windows.
+
+Full report: https://sudo-rwx4m.my.id/phishing-pajak/en.html
 
 ## Overview
 
 | Attribute | Detail |
 |:---|:---|
 | **Threat Type** | Phishing, DLL side-loading, remote access |
-| **Target** | Indonesia (mengatasnamakan DJP) |
-| **Chain** | email -> situs tiruan -> arsip -> EXE sah + DLL palsu -> kode di memori -> JPEG berisi muatan -> 2 RAT |
-| **Analysis** | Statis; tidak ada sampel yang dijalankan |
+| **Target** | Indonesia (impersonates DJP, the tax authority) |
+| **Chain** | email -> fake site -> archive -> genuine EXE + fake DLL -> code in memory -> JPEG carrying payloads -> 2 RATs |
+| **Analysis** | Static only; no sample was executed |
 | **TLP** | WHITE |
 
 ## Structure
 
 ```
-ioc/ioc_pajak_phishing.md   indikator
-yara/hnkdkj.yar             6 aturan
-sigma/hnkdkj-sigma.yml      4 aturan
-ids/hnkdkj.rules            aturan Suricata
+ioc/ioc_pajak_phishing.md   indicators (in Indonesian)
+yara/hnkdkj.yar             6 rules
+sigma/hnkdkj-sigma.yml      4 rules
+ids/hnkdkj.rules            Suricata rules
 ```
 
 ## Usage
@@ -31,11 +33,11 @@ sigma convert -t <target> sigma/hnkdkj-sigma.yml
 suricata -c /etc/suricata/suricata.yaml -S ids/hnkdkj.rules
 ```
 
-SID yang dipakai mulai 9100001.
+SIDs start at 9100001.
 
-## Batas pengujian
+## Testing limits
 
-- YARA cocok dengan sampel. Muatan yang masih terenkripsi di dalam edenc.jpg tidak terdeteksi.
-- Sigma diperiksa sintaksnya, belum diuji pada log Windows.
-- Suricata: konfigurasi lolos, aturan DNS dan IP cocok pada trafik buatan; aturan TLS SNI hanya diperiksa sintaksnya.
-- Server pelaku tidak pernah dihubungi.
+- YARA matches the samples. Payloads still encrypted inside edenc.jpg are not detected.
+- Sigma syntax was checked; the rules were not tested on Windows logs.
+- Suricata: the configuration loads, DNS and IP rules fired on synthetic traffic; TLS SNI rules were only syntax checked.
+- The attacker servers were never contacted.

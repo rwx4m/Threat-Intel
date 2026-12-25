@@ -1,3 +1,5 @@
+**English** | [Bahasa Indonesia](README.id.md)
+
 # threat-intel — a-gratis.uk Phishing Network
 
 Detection rules and IOCs for the **a-gratis.uk phishing network** targeting government social benefit programs in Indonesia and Malaysia.
@@ -101,7 +103,7 @@ sigma convert -t qradar sigma/phishing_aGratisUK_network.yml
 suricata -c /etc/suricata/suricata.yaml -S ids/phishing_aGratisUK_network.rules
 
 # Snort 3
-snort -c /etc/ids/snort.lua --plugin-path ids/phishing_aGratisUK_network.rules
+snort -c /etc/snort/snort.lua --plugin-path ids/phishing_aGratisUK_network.rules
 ```
 
 > **Important:** SIDs `9000001–9000007` are used. Check for conflicts with your existing ruleset before deployment.
