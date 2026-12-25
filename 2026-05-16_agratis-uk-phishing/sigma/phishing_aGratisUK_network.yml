@@ -1,30 +1,29 @@
-title: Phishing Network a-gratis.uk — Government Impersonation ID/MY
-id: 7f3c2a1b-4d8e-4f6a-9b2c-1e5f8a3d7c09
-status: stable
-description: |
-  Detects HTTP requests to the a-gratis.uk phishing network which impersonates
-  government social benefit programs in Indonesia (PKH Kemensos) and Malaysia
-  (PPR, Jawatan Kosong). All domains confirmed active (HTTP 200) on 2026-05-16.
-  Final objective: Telegram Account Takeover via OTP social engineering.
-author: rwx4m
-date: 2026/05/16
-modified: 2026/05/16
-references:
-  - https://sudo-rwx4m.my.id/projects/TI-Report_Phishing-Network_a-gratis-uk
-  - https://api.certspotter.com/v1/issuances?domain=a-gratis.uk&include_subdomains=true
-tags:
-  - attack.initial_access
-  - attack.t1566
-  - attack.t1566.002
-  - attack.credential_access
-  - attack.t1528
-  - attack.defense_evasion
-  - attack.t1036.005
-  - attack.lateral_movement
-  - attack.t1534
-tlp: WHITE
-
----
+# title: Phishing Network a-gratis.uk — Government Impersonation ID/MY
+# id: 7f3c2a1b-4d8e-4f6a-9b2c-1e5f8a3d7c09
+# status: stable
+# description: |
+#   Detects HTTP requests to the a-gratis.uk phishing network which impersonates
+#   government social benefit programs in Indonesia (PKH Kemensos) and Malaysia
+#   (PPR, Jawatan Kosong). All domains confirmed active (HTTP 200) on 2026-05-16.
+#   Final objective: Telegram Account Takeover via OTP social engineering.
+# author: rwx4m
+# date: 2026/05/16
+# modified: 2026/05/16
+# references:
+#   - https://sudo-rwx4m.my.id/projects/TI-Report_Phishing-Network_a-gratis-uk
+#   - https://api.certspotter.com/v1/issuances?domain=a-gratis.uk&include_subdomains=true
+# tags:
+#   - attack.initial_access
+#   - attack.t1566
+#   - attack.t1566.002
+#   - attack.credential_access
+#   - attack.t1528
+#   - attack.defense_evasion
+#   - attack.t1036.005
+#   - attack.lateral_movement
+#   - attack.t1534
+# tlp: WHITE
+#
 
 # Rule 1 — Proxy/Web Gateway: domain-based detection (highest confidence)
 title: Phishing a-gratis.uk — Domain Access via Proxy

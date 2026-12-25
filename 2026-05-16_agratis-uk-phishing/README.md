@@ -25,12 +25,12 @@ Full technical report: https://sudo-rwx4m.my.id/projects/TI-Report_Phishing-Netw
 ```
 .
 ├── ioc/
-│   └── ioc_aGratisUK_network.txt       # Domains, URLs, IPs, cert IDs, content signatures
+│   └── ioc_aGratisUK_network.md        # Domains, URLs, IPs, cert IDs, content signatures
 ├── yara/
 │   └── phishing_aGratisUK_network.yar  # 6 YARA rules (per-campaign + broad)
 ├── sigma/
 │   └── phishing_aGratisUK_network.yml  # 4 Sigma rules (proxy, DNS, network)
-└── snort/
+└── ids/
     └── phishing_aGratisUK_network.rules # 7 Snort/Suricata rules
 ```
 
@@ -91,17 +91,17 @@ sigma convert -t splunk sigma/phishing_aGratisUK_network.yml
 sigma convert -t qradar sigma/phishing_aGratisUK_network.yml
 ```
 
-### Snort / Suricata (`snort/`)
+### Snort / Suricata (`ids/`)
 
 7 rules covering HTTP host header matching per subdomain + DNS query detection.
 
 **Usage:**
 ```bash
 # Suricata
-suricata -c /etc/suricata/suricata.yaml -S snort/phishing_aGratisUK_network.rules
+suricata -c /etc/suricata/suricata.yaml -S ids/phishing_aGratisUK_network.rules
 
 # Snort 3
-snort -c /etc/snort/snort.lua --plugin-path snort/phishing_aGratisUK_network.rules
+snort -c /etc/ids/snort.lua --plugin-path ids/phishing_aGratisUK_network.rules
 ```
 
 > **Important:** SIDs `9000001–9000007` are used. Check for conflicts with your existing ruleset before deployment.
